@@ -4,6 +4,6 @@ Jefferson Lab has a proxy server which intercepts TLS requests and generates a "
 
 In this case the fix is to add the JLab self-signed certificate to the Java trust store.  This can be done like so (assumes Windows):
 
-> {JAVA_HOME}\bin\keytool.exe -importcert -file JLabCA.crt -alias JLab -keystore {JAVA_HOME}\lib\security\cacerts
+> %JAVA_HOME%\bin\keytool.exe -importcert -file JLabCA.crt -alias JLab -keystore %JAVA_HOME%\lib\security\cacerts
 
 The JLabCA.crt can be download from here: http://pki.jlab.org/JLabCA.crt
