@@ -85,3 +85,26 @@ Caused by: java.util.concurrent.TimeoutException
         at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:293)
         ... 3 more
 ````
+## Failed to obtain synchronization lock
+### Description
+Twenty seconds elapsed and a lock still could not be obtained.  Might be high contention / heavy load.  Might be actual deadlock.
+### Stacktrace Example
+````
+java.io.IOException: Unable to close channel
+        at org.jlab.epics2web.epics.ChannelMonitor.close(ChannelMonitor.java:126)
+        at org.jlab.epics2web.epics.ChannelManager.removeFromChannels(ChannelManager.java:333)
+        at org.jlab.epics2web.epics.ChannelManager.removeListener(ChannelManager.java:353)
+        at org.jlab.epics2web.websocket.WebSocketSessionManager.removeClient(WebSocketSessionManager.java:169)
+        at org.jlab.epics2web.Application$1.run(Application.java:86)
+        at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
+        at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+        at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+        at java.lang.Thread.run(Thread.java:748)
+Caused by: gov.aps.jca.CAException: Failed to obtain synchronization lock for 'R011PROT.F', possible deadlock.
+        at com.cosylab.epics.caj.CAJContext.destroyChannel(CAJContext.java:1017)
+        at com.cosylab.epics.caj.CAJChannel.destroy(CAJChannel.java:379)
+        at com.cosylab.epics.caj.CAJChannel.destroy(CAJChannel.java:366)
+        at org.jlab.epics2web.epics.ChannelMonitor.close(ChannelMonitor.java:124)
+        ... 9 more
+````
