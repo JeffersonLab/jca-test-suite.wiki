@@ -2,7 +2,7 @@
 # CAServer Exceptions
 ## Connection closed by remote host
 ### Description
-Not exactly sure what this one means.  It appears to occur more frequently the higher the load on the server.  Maybe a race condition of some kind exists internally in the EPICS JCA/CAJ library?
+Not exactly sure what this one means.  It appears to occur more frequently the higher the load on the server.  Maybe a race condition of some kind exists internally in the EPICS JCA/CAJ library?  Appears a write operation is attempted on a socket that is already closed.
 
 ### Stacktrace Example:
 ````
