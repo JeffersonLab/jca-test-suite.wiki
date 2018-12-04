@@ -22,9 +22,9 @@ java.io.IOException: An existing connection was forcibly closed by the remote ho
 	at java.lang.Thread.run(Thread.java:748)
 ````
 # CAClient Exceptions
-## Connection Timeout
+## Context Connection Timeout
 ### Description
-I believe this is one clue that you've overloaded the resources available.
+Timeout while connecting to server.
 ### Stacktrace Example
 ````
 SEVERE: null
@@ -63,4 +63,25 @@ Caused by: java.net.ConnectException: Connection timed out: connect
         at sun.nio.ch.PipeImpl$Initializer$LoopbackConnector.run(PipeImpl.java:127)
         at sun.nio.ch.PipeImpl$Initializer.run(PipeImpl.java:76)
         ... 21 more
+````
+## Channel Connection Timeout
+### Description
+Server connection already established, but timeout while connecting to specific EPICS channels.
+### Stacktrace Example
+````
+SEVERE: Test Case Exception:
+java.util.concurrent.ExecutionException: java.util.concurrent.TimeoutException
+        at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:357)
+        at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:1915)
+        at org.jlab.jts.integration.TestCaseRunner.run(TestCaseRunner.java:39)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+        at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+        at java.lang.Thread.run(Thread.java:748)
+Caused by: java.util.concurrent.TimeoutException
+        at org.jlab.jts.caclient.caj.CAJChannelGroup.lambda$connectAsync$0(CAJChannelGroup.java:120)
+        at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
+        at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+        at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.access$201(ScheduledThreadPoolExecutor.java:180)
+        at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:293)
+        ... 3 more
 ````
