@@ -1,3 +1,17 @@
+# Table of Contents
+ * [Testing Notes](https://github.com/JeffersonLab/jca-test-suite/wiki/Interpretation-of-Exceptions#testing-notes)
+ * [CAServer Exceptions](https://github.com/JeffersonLab/jca-test-suite/wiki/Interpretation-of-Exceptions#caserver-exceptions)
+ * [CAClient Exceptions](https://github.com/JeffersonLab/jca-test-suite/wiki/Interpretation-of-Exceptions#caclient-exceptions)
+
+# Testing Notes
+Many of the exceptions you see are a result of a lack of available resources (CPU, Memory, Disk, Network).  This is especially true of the timeout related exceptions.  Also some exceptions may be due to race conditions that are more likely to occur during high load / resource contention.  Keep an eye on the resource monitor of the test machine.
+
+During the "slow" test case the goal is to simulate slow clients in which the server is writing faster than the client is reading.  This results in the following log message on the CAServer:
+
+````
+WARNING: Failed to send message to /127.0.0.1:54007 - buffer full.
+````
+This seems like a reasonable way to handle this scenario.
 
 # CAServer Exceptions
 ## Connection closed by remote host
