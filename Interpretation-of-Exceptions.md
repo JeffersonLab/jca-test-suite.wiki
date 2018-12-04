@@ -1,6 +1,9 @@
 
-Connection closed by remote host
+## Connection closed by remote host
+### Description
+The CAServer may throw this exception.  It appears to occur more frequently the higher the load on the server.
 
+### Stacktrace Example:
 ````
 WARNING: Exception caught when responding to event add request for channel with SID : 347
 java.io.IOException: An existing connection was forcibly closed by the remote host
